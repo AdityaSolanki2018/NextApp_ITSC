@@ -1,6 +1,7 @@
 import "../styles/globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { ThemeProvider } from "next-themes";
 export const metadata = {
   title:
     "Top CCTV and IT Solutions in Faridabad | Server Maintenance, Networking and Firewall Solutions for your Business",

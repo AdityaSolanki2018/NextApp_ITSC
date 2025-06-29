@@ -10,7 +10,7 @@ const PdfDownload = () => {
     const pdfUrl = "/images/catalogue.pdf";
     const link = document.createElement("a");
     link.href = pdfUrl;
-    link.download = "bdbvplCatalogue.pdf";
+    link.download = "ITSolutionsCatalogue.pdf";
     link.click();
   };
 

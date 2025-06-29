@@ -29,8 +29,8 @@ const AboutSec = () => {
         }
         h1={
           <span>
-            Powering a <span className="text-blue">Greener, </span>
-            Brighter Tomorrow
+            Powering <span className="text-blue"> Businesses, </span>
+            towards a Brighter Tomorrow
           </span>
         }
         textAllign={"text-center md:text-start"}

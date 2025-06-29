@@ -38,34 +38,37 @@ const settings = {
 };
 const page = () => {
   return (
-    <div className="min-h-screen relative overflow-hidden dark:bg-gray-900">
+    <div className="min-h-screen relative overflow-hidden bg-white dark:bg-gray-900">
       {/* Hero Section */}
-      <div className="absolute -top-6 -z-20">
+      <div className="absolute inset-0 z-0">
         <Image
           src={"/images/Herobg1.png"}
-          width={720}
-          height={400}
-          alt="rect"
-          className="-z-30 absolute w-full -top-4 h-[380px] md:min-h-[550px] blur-sm opacity-90 dark:opacity-90"
+          width={1920}
+          height={1080}
+          alt="Hero Background"
+          className="w-full h-[380px] md:min-h-[550px] object-cover opacity-100 dark:opacity-70"
         />
-
-        {/* try */}
-
-        <div className="absolute md:-top-[57px] -top-[120px]  -left-6 -right-5 z-10 ">
-          <div className="bg-[#f2f2f2] dark:bg-gray-900 relative h-52 -rotate-[2deg] min-w-[500px]">
-            <div className="bg-[#f2f2f2]  dark:bg-gray-900 absolute lg:bottom-0 lg:left-24 bottom-1 rotate-[42deg] h-28 lg:w-56 w-36 rounded-xl -z-10" />
-          </div>
-        </div>
       </div>
 
-      <div className="h-28 bg-[#FAFAFA] dark:bg-gray-900 absolute -left-2 -right-5 z-10 top-[290px] md:top-[475px] -rotate-[4deg]" />
-      <div className="flex flex-col pt-32 md:pt-56 justify-center items-center gap-4 md:gap-8">
-        <h1 className="h1Text md:h1TextLg text-solarYellow">About Us</h1>
+      {/* try */}
+      {/* Page Heading */}
+      <div className="relative flex flex-col pt-32 md:pt-56 justify-center items-center gap-4 md:gap-8 z-20">
+        <motion.h1
+          initial={{ opacity: 0, y: -50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="h1Text md:h1TextLg text-solarYellow"
+        >
+          About Us
+        </motion.h1>
         <div className="flex divide-x-4 divide-solarYellow *:px-3 md:h2TextLg h2Text">
-          <Link href={"/"} className="text-white">
+          <Link
+            href="/"
+            className="text-gray-600 dark:text-gray-300 hover:text-solarYellow transition"
+          >
             Home
           </Link>
-          <button className="text-solarYellow">About</button>
+          <span className="text-solarYellow">About Us</span>
         </div>
       </div>
 
@@ -79,7 +82,7 @@ const page = () => {
           className="-z-30 absolute w-full max-h-[780px] md:-top-10 bottom-0  right-8"
         />
         <Container
-          title={"About us"}
+          title={"About IT Solutions"}
           h1={
             <span>
               Your <span className="text-blue">Trusted</span> Partner in{" "}
@@ -92,19 +95,18 @@ const page = () => {
           textAllign={"text-center md:max-w-[700px] mx-auto"}
         />
         <div
-          style={{ backgroundImage: "url('/images/bgspot.png')" }}
+          style={{ backgroundImage: "url('/images/aboutbg.png')" }}
           className="flex flex-col items-center mx-auto md:-space-y-32 -space-y-12 md:my-2 "
         >
           <div className="flex  gap-1 items-start md:gap-2 relative">
-            <div className="absolute -top-5 -left-6 w-[320px] rounded-lg hidden md:block pText p-2 md:p-5 border-8 border-white bg-darkBlue text-white">
+            <div className="absolute -top-5 -left-6 w-[320px] rounded-lg hidden md:block pText p-2 md:p-5 border-8 border-white bg-blue text-white">
               <p>
-                Founded in [Year]. [Milestone 1]: Installed [X] solar panels in
-                the first year. [Milestone 2]: Partnered with [Organization
-                Name].
+                Founded in 2015. IT Solutions and Constantly Installed 2000+
+                CCTV Cameras and Partnered with various organisations.
               </p>
             </div>
             <Image
-              src={"/images/apic1.png"}
+              src={"/images/rental.png"}
               width={175}
               height={220}
               alt="img"
@@ -112,14 +114,14 @@ const page = () => {
             />
             <div className="flex flex-col md:gap-2 gap-1">
               <Image
-                src={"/images/apic2.png"}
+                src={"/images/networking.jpg"}
                 width={175}
                 height={110}
                 alt="img"
                 className="lg:min-w-[400px] md:h-[200px] h-[110px]"
               />
               <Image
-                src={"/images/apic3.png"}
+                src={"/images/repair.jpg"}
                 width={175}
                 height={110}
                 alt="img"
@@ -127,8 +129,13 @@ const page = () => {
               />
             </div>
           </div>
-          <div className="md:min-w-[630px] z-10  w-[300px] pText p-2 md:p-3 border-4 border-white bg-deepTeal text-white">
-            <p></p>
+          <div className="md:min-w-[630px] z-10  w-[300px] pText p-2 md:p-3 border-4 border-white bg-blue text-white">
+            <p>Founded in 2015. IT Solutions and Constantly Installed 2000+
+                CCTV Cameras and Partnered with various organisations.
+                WHY CHOOSE US?
+                Trusted by customers High-quality genuine products
+                and equipments. Excellent Customer support with our expert IT
+                Team Fast and exceptional service</p>
           </div>
         </div>
       </div>
@@ -181,7 +188,7 @@ const page = () => {
           </div>
 
           {/* Card 2 */}
-          <div className="group lg:motion-preset-oscillate motion-duration-2000  hover:bg-darkBlue-500 hover:text-white bg-[#FAFAFA] text-black p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 ">
+          <div className="group lg:motion-preset-oscillate motion-duration-2000  hover:bg-darkBlue hover:text-white bg-[#FAFAFA] text-black p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 ">
             <div className="flex justify-center mb-4">
               <Image
                 src={"/icons/innovation-icon.svg"}
@@ -302,60 +309,60 @@ const page = () => {
         <div className="slider-container">
           <Slider className="py-10" {...settings}>
             {/* Card 1 */}
-            <div className="border-green border-2 bg-[#FAFAFA] text-black p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 min-w-[80px] h-[260px]">
+            <div className="border-blue border-2 bg-[#FAFAFA] dark:bg-gray-800 text-black p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 min-w-[80px] h-[260px]">
               <div className="flex justify-center mb-4">
                 <Image
-                  src={"/icons/Group.png"}
+                  src={"/icons/sketch.png"}
                   width={100}
                   height={100}
                   alt="Integrity"
                   className="w-[100px] h-[100px] "
                 />
               </div>
-              <h3 className="text-base sm:text-xl font-bold mb-2">
+              <h3 className="text-base sm:text-xl font-bold mb-2 dark:text-white">
                 100% Customizable IT Plans
               </h3>
-              <p className="text-sm sm:text-base text-gray-600 ">
+              <p className="text-sm sm:text-base text-gray-600 dark:text-white">
                 Tailored Solutions Designed To Meet Your IT Needs, Ensuring
                 Maximum Efficiency
               </p>
             </div>
 
             {/* Card 2 */}
-            <div className="border-green border-2 bg-[#FAFAFA] text-black p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 min-w-[80px] h-[260px]">
+            <div className="border-blue border-2 bg-[#FAFAFA] dark:bg-gray-800 text-black p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 min-w-[80px] h-[260px]">
               <div className="flex justify-center mb-4">
                 <Image
-                  src={"/icons/Group (1).png"}
+                  src={"/icons/meeting.png"}
                   width={100}
                   height={100}
                   alt="Integrity"
                   className="w-[100px] h-[100px] "
                 />
               </div>
-              <h3 className="text-base sm:text-xl font-bold mb-2">
+              <h3 className="text-base sm:text-xl font-bold mb-2 dark:text-white">
                 Certified IT Experts
               </h3>
-              <p className="text-sm sm:text-base text-gray-600">
+              <p className="text-sm sm:text-base text-gray-600 dark:text-white">
                 Our Team Comprises Experienced And Accredited Professionals
                 Dedicated To Excellence.
               </p>
             </div>
 
             {/* Card 3 */}
-            <div className="border-green border-2 bg-[#FAFAFA] text-black p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 min-w-[80px] h-[260px]">
+            <div className="border-blue border-2 bg-[#FAFAFA] dark:bg-gray-800 text-black p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 min-w-[80px] h-[260px]">
               <div className="flex justify-center mb-4">
                 <Image
-                  src={"/icons/Group (2).png"}
+                  src={"/icons/support.png"}
                   width={100}
                   height={100}
                   alt="Integrity"
                   className="w-[100px] h-[100px] "
                 />
               </div>
-              <h3 className="text-base sm:text-xl font-bold mb-2">
+              <h3 className="text-base sm:text-xl font-bold mb-2 dark:text-white">
                 24/7 Customer Support
               </h3>
-              <p className="text-sm sm:text-base text-gray-600">
+              <p className="text-sm sm:text-base text-gray-600 dark:text-white">
                 We're Here To Assist You Anytime, Ensuring A smooth And
                 Hassle-Free Experience.
               </p>
@@ -383,7 +390,7 @@ const page = () => {
                 transition={{ duration: 0.5 }}
               >
                 <Image
-                  src={"/images/persona.png"}
+                  src={"/images/Founder.jpg"}
                   width={215}
                   height={215}
                   alt="user"
@@ -405,85 +412,12 @@ const page = () => {
               </motion.div>
             </div>
             <div className="text-center mt-2">
-              <h5 className="font-semibold">John Smith</h5>
-              <h6 className="font-thin">Chief Engineer</h6>
+              <h5 className="font-semibold">Mr. Mahesh Singh Solanki</h5>
+              <h6 className="font-thin">Founder</h6>
             </div>
           </div>
-          <div className="group flex flex-col justify-center items-center">
-            {/* Fixed size container to avoid layout shifting */}
-            <div className="relative flex items-center justify-center w-[250px] h-[250px] border rounded-full border-deepTeal group-hover:bg-deepTeal bg-skyBlue p-1 overflow-hidden">
-              {/* Animated Image */}
-              <motion.div
-                className="rounded-full overflow-hidden"
-                initial={{ width: 200, height: 200 }}
-                whileHover={{ width: 185, height: 198 }}
-                transition={{ duration: 0.5 }}
-              >
-                <Image
-                  src={"/images/persona.png"}
-                  width={215}
-                  height={215}
-                  alt="user"
-                  className="rounded-full"
-                />
-              </motion.div>
-
-              {/* Animated Icon Div */}
-              <motion.div
-                className="absolute right-2 space-y-7 text-white hidden group-hover:block"
-                initial={{ opacity: 0 }}
-                whileHover={{ opacity: 1 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.5 }}
-              >
-                <FaFacebook className="-ml-1 size-6" />
-                <FaFacebook className="ml-3 size-6" />
-                <FaFacebook className="-ml-1 size-6" />
-              </motion.div>
-            </div>
-            <div className="text-center mt-2">
-              <h5 className="font-semibold">John Smith</h5>
-              <h6 className="font-thin">Chief Engineer</h6>
-            </div>
-          </div>
-          <div className="group flex flex-col justify-center items-center">
-            {/* Fixed size container to avoid layout shifting */}
-            <div className="relative flex items-center justify-center w-[250px] h-[250px] border rounded-full border-deepTeal group-hover:bg-deepTeal bg-skyBlue p-1 overflow-hidden">
-              {/* Animated Image */}
-              <motion.div
-                className="rounded-full overflow-hidden"
-                initial={{ width: 200, height: 200 }}
-                whileHover={{ width: 185, height: 198 }}
-                transition={{ duration: 0.5 }}
-              >
-                <Image
-                  src={"/images/persona.png"}
-                  width={215}
-                  height={215}
-                  alt="user"
-                  className="rounded-full"
-                />
-              </motion.div>
-
-              {/* Animated Icon Div */}
-              <motion.div
-                className="absolute right-2 space-y-7 text-white hidden group-hover:block"
-                initial={{ opacity: 0 }}
-                whileHover={{ opacity: 1 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.5 }}
-              >
-                <FaFacebook className="-ml-1 size-6" />
-                <FaFacebook className="ml-3 size-6" />
-                <FaFacebook className="-ml-1 size-6" />
-              </motion.div>
-            </div>
-            <div className="text-center mt-2">
-              <h5 className="font-semibold">John Smith</h5>
-              <h6 className="font-thin">Chief Engineer</h6>
-            </div>
-          </div>
-        </div>
+      </div>
+        
       </section>
 
       {/* Statistics */}
@@ -525,25 +459,25 @@ const page = () => {
             </h4>
             <div className="flex gap-4 items-center text-lg font-semibold">
               <AnimatedDiv
-                width="50%"
+                width="100%"
                 duration={1}
                 delay={0.2}
                 bgColor="bg-blue"
               />
-              <span>1000+</span>
+              <span>5000+</span>
             </div>
           </div>
           <div>
             <h4 className="md:h2Text  md:mb-3 mb-1 text-lg">Happy Customers</h4>
             <div className="flex gap-4 items-center text-lg font-semibold">
               <AnimatedDiv
-                width="50%"
+                width="80%"
                 duration={1}
                 delay={0.2}
                 bgColor="bg-red-500"
               />
 
-              <span>1000+</span>
+              <span>4000+</span>
             </div>
           </div>
           <div>
@@ -552,39 +486,39 @@ const page = () => {
             </h4>
             <div className="flex gap-4 items-center text-lg font-semibold">
               <AnimatedDiv
-                width="80%"
+                width="60%"
                 duration={1.5}
                 delay={0.3}
                 bgColor="bg-green"
               />
 
-              <span>1000+</span>
+              <span>3000+</span>
             </div>
           </div>
           <div>
-            <h4 className="md:h2Text  md:mb-3 mb-1 text-lg">Global Reach</h4>
+            <h4 className="md:h2Text  md:mb-3 mb-1 text-lg">Businesses Digitalized</h4>
             <div className="flex gap-4 items-center text-lg font-semibold">
               <AnimatedDiv
-                width="50%"
+                width="10%"
                 duration={1}
                 delay={0.2}
                 // bgColor="bg-red-500"
               />
-              <span>1000+</span>
+              <span>500+</span>
             </div>
           </div>
           <div>
             <h4 className="md:h2Text  md:mb-3 mb-1 text-lg">
-              Businesses Digitalized
+              Facilities Secured with CCTV
             </h4>
             <div className="flex gap-4 items-center text-lg font-semibold">
               <AnimatedDiv
-                width="50%"
+                width="60%"
                 duration={1}
                 delay={0.2}
                 bgColor="bg-darkBlue"
               />
-              <span>1000+</span>
+              <span>3000+</span>
             </div>
           </div>
         </div>

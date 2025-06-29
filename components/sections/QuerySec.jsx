@@ -34,20 +34,20 @@ const QuerySec = () => {
 
   return (
     <div className="relative flex justify-end px-8 md:px-24 my-8">
-      <Image
+      {/* <Image
         src="/icons/query-svg.svg"
         width={300}
         height={300}
         alt="Illustration"
         className="absolute -top-10 md:top-0 right-0 md:left-10 z-10"
-      />
-      <Image
+      /> */}
+      {/* <Image
         src="/images/queryimg.png"
         width={580}
         height={400}
         alt="Query"
         className="absolute bottom-0 -left-20 md:left-0 -z-10 hidden md:block"
-      />
+      /> */}
 
       <form className="w-full max-w-2xl bg-gray-100 dark:bg-gray-800 p-6 rounded-lg shadow-md mx-auto">
         <Container

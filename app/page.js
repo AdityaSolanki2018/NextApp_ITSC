@@ -1,22 +1,20 @@
 import Image from "next/image";
 import Button from "@/components/Button";
-// import Conatiner from "@/components/Conatiner";
 import { FaPlay } from "react-icons/fa6";
 import Link from "next/link";
 import AboutSec from "@/components/sections/AboutSec";
 import Container from "@/components/Container";
 import PdfDownload from "@/components/pdfDownload";
-import { ClientCarousel } from "@/components/clientCarousel";
+import CustomCarousel from "@/components/ui/CustomCarousel";
 import WorkFlow from "@/components/sections/WorkFlow";
 import ServicesSec from "@/components/sections/ServicesSec";
 import Testimonials from "@/components/sections/Testimonials";
 import QuerySec from "@/components/sections/QuerySec";
-// import Projects from "@/components/sections/Projects";
-
+import { ThemeProvider } from "next-themes";
 export default function Home() {
   return (
-    <section className="py-2 relative overflow-hidden -z-30 dark:bg-gray-900">
-      <div className="absolute -top-6 -z-20">
+    <section className="py-2 relative overflow-hidden z-0 dark:bg-gray-900">
+      <div className="absolute -top-6 z-0">
         <Image
           src={"/images/Herobg1.png"}
           width={900}
@@ -24,8 +22,6 @@ export default function Home() {
           alt="rect"
           className="block min-h-[410px] max-h-[700px] w-screen blur-sm dark:bg-gray-900"
         />
-
-        {/* try */}
 
         <div className="absolute md:-top-[57px] -top-[120px]  -left-6 -right-5 z-10 ">
           <div className="bg-[#f2f2f2] dark:bg-gray-900 relative h-52 -rotate-[2deg] min-w-[500px]">
@@ -39,12 +35,12 @@ export default function Home() {
           One Stop {""}
           <br />
           <span className="text-solarYellow hover:motion-preset-pop motion-duration-2000">
-            Solution{" "}
+          Solution{" "}
           </span>
-          For All Your
+          For All Your IT
           <span className="text-solarYellow hover:motion-preset-pop motion-duration-2000">
-            {" "}
-            IT Needs!{" "}
+          {" "}
+          Needs!{" "}
           </span>
         </h1>
         <h2 className="h2Text md:h2TextLg mt-1 motion-preset-blur-right motion-duration-2000">
@@ -81,19 +77,18 @@ export default function Home() {
       </div>
       <div className=" *:my-20 *:px-6 *:lg:px-20">
         <Container
-          title={"Our Client Companies"}
-          h1={"Trusted Solar Solutions Backed by Leading Pump Brands"}
+          title={"Our Partner Companies"}
+          h1={"Trusted IT Solutions Backed by Leading Brands"}
           h2={
-            "Powering Sustainability with Top-Tier Solar Panels and Pumps from Industry Giants like Oswal, CRI, Shakti, and Crompton."
+            "Powering Sustainability with Top-Tier Products from Industry Giants like CP Plus, , Hikvision, and Cisco."
           }
           textAllign={"text-center md:mx-40"}
         />
-        <ClientCarousel />
+        <CustomCarousel />
         <PdfDownload />
         <ServicesSec />
         <WorkFlow />
         <Testimonials />
-        {/* <Projects /> */}
       </div>
       <QuerySec />
     </section>

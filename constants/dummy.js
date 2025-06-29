@@ -9,60 +9,66 @@ export const services = [
   {
     id: 2,
     name: "Laptop, Desktop, Server Maintenance and repair",
-    src: "/images/workers.png",
-    desc: "We create tailored solar energy systems that maximize energy production and match your budget.",
+    src: "/images/repair.jpg",
+    desc: "We create, install and maintain systems that maximize performance and match your budget.",
     hoverText: "Laptop, Desktop, Server Maintenance and repair",
   },
   {
     id: 3,
     name: "Networking",
-
-    src: "/images/workers.png",
-    desc: "Regular maintenance to keep your solar panels operating at peak performance.",
+    src: "/images/networking.jpg",
+    desc: "We provide comprehensive networking solutions, from design to implementation and support, ensuring seamless connectivity.",
     hoverText: "Nerworking",
   },
   {
     id: 4,
     name: "IT Consultancy",
 
-    src: "/images/workers.png",
-    desc: "Store excess solar energy with our advanced battery systems, ensuring power even during outages.",
+    src: "/images/consulting.jpeg",
+    desc: "Our IT consultancy services help businesses optimize their technology infrastructure, ensuring efficiency and scalability.",
     hoverText: "IT Inftastructure Consultancy",
   },
   {
     id: 5,
-    name: "Reliable IT Infrastructure Maintenance & Support Services for Seamless Installation",
+    name: "Reliable IT Infrastructure Maintenance",
 
     src: "/images/service_infra1.png",
     desc: "Certified Technicians Deliver Efficient IT Solutions with Minimal Disruption to Your Daily Operations.",
     hoverText: "Reliable IT Infrastructure Maintenance",
+  },
+  {
+    id: 6,
+    name: "Laptops and Desktops Rental",
+    src: "/images/rental.png",
+    desc: "We offer flexible laptop and desktop rental solutions tailored to your business needs, ensuring you have the right technology when you need it.",
+    hoverText: "Laptops and Desktops Rental",
   },
 ];
 
 export const workFlowStep = [
   {
     id: 1,
-    label: "Site Analysis",
+    label: "DESIGN AND ANALYSIS",
     content:
-      "We conduct a detailed site assessment to evaluate your location, IT needs, and IT infrastructure feasibility, ensuring the best solution tailored to your property.",
+      "Our project team works closely with customers to understand their needs and budget, then design a infrastucture using best to best industry-leading & quality products.",
   },
   {
     id: 2,
-    label: "Customized Proposal",
+    label: "SUPPLY",
     content:
-      "Based on the analysis, we provide a personalized solar proposal with a detailed plan that outlines the most efficient and cost-effective system for your needs.",
+      "Based on the site analysis, we provide a detailed proposal outlining the best solar solutions for your needs, including system design, equipment selection, and cost estimates.",
   },
   {
     id: 3,
-    label: "Seamless Installation and Maintenance",
+    label: "INSTALL AND MAINTAIN",
     content:
-      "Our expert team ensures a smooth and hassle-free installation and Maintenance, with minimal disruption to your daily routine and high-quality execution for long-lasting results.",
+      "Installing new equipment, whether it is a new site or an existing line, Our technical team make it easy with their experiences and complete the task perfectly.",
   },
   {
     id: 4,
-    label: "Quality Assurance",
+    label: "QUALITY CHECKS AND TESTING",
     content:
-      "We conduct thorough quality checks to ensure optimal system performance and provide continuous maintenance and support to keep your IT infrastructure running efficiently for long-term.",
+      "We always try to know what our customers want most and what our company does best. We focus on where those two meet, and that makes our buniness.",
   },
 ];
 

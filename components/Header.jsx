@@ -309,9 +309,9 @@ const Header = () => {
           </li>
           {/* {pathName === "/" && ( */}
           {/* <> */}
-          <li className="hover:text-blue dark:hover:text-yellow-400 transition">
-            <Link href="/gallery">Gallery</Link>
-          </li>
+          {/* <li className="hover:text-blue dark:hover:text-yellow-400 transition"> */}
+            {/* <Link href="/gallery">Gallery</Link> */}
+          {/* </li> */}
           <li className="hover:text-blue dark:hover:text-yellow-400 transition">
             <Link href="/contact">Contact</Link>
           </li>
@@ -357,11 +357,11 @@ const Header = () => {
                 About Us
               </Link>
             </li>
-            <li className="hover:text-blue dark:hover:text-yellow-400 transition">
-              <Link href="/gallery" onClick={toggleMenu}>
-                Gallary
-              </Link>
-            </li>
+            {/* <li className="hover:text-blue dark:hover:text-yellow-400 transition"> */}
+              {/* <Link href="/gallery" onClick={toggleMenu}> */}
+                {/* Gallary */}
+              {/* </Link> */}
+            {/* </li> */}
             <li className="hover:text-blue dark:hover:text-yellow-400 transition">
               <Link href="/contact" onClick={toggleMenu}>
                 Contact Us

@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -11,7 +10,7 @@ const WorkFlow = () => {
   return (
     <div className="py-12 px-4 sm:px-6 md:px-8 lg:px-16">
       <Container
-        title="How we work"
+        title="What We Do"
         h1="Our Solar Panel Installation Work Flow."
         h2="From consultation to installation and maintenance, we provide comprehensive solar energy solutions designed to meet your unique needs."
         textAllign="text-center md:px-20 mx-auto"
@@ -36,14 +35,14 @@ const WorkFlow = () => {
         <div className="flex items-center justify-center">
           <motion.div whileHover={{ y: -10, transition: { duration: 0.5 } }}>
             <Image
-              src={"/images/servicesLg.png"}
+              src={"/images/work.png"}
               width={355}
               height={390}
               alt="Workflow"
               className="hidden md:block object-cover md:w-[200] md:h-[250]"
             />
             <Image
-              src={"/images/services.png"}
+              src={"/images/work.png"}
               width={285}
               height={400}
               alt="Workflow"
@@ -70,7 +69,7 @@ const WorkFlow = () => {
 };
 
 const StepCard = ({ step }) => (
-  <div className="group transition-transform duration-300 hover:scale-105 hover:shadow-lg hover:shadow-text/50 hover:bg-gradient-to-r hover:from-deepTeal hover:via-green hover:to-solarYellow hover:text-white rounded-xl p-4 sm:p-5 flex items-start gap-4 sm:gap-5 bg-white shadow-md">
+  <div className="group transition-transform dark:bg-gray-800 dark:text-gray-300 duration-300 hover:scale-105 hover:shadow-lg hover:shadow-text/50 hover:bg-gradient-to-r hover:from-blue hover:via-lightBlue hover:to-solarYellow hover:text-white rounded-xl p-4 sm:p-5 flex items-start gap-4 sm:gap-5 bg-white shadow-md">
     <span className="text-solarYellow border border-solarYellow rounded-xl px-4 py-2 text-xl sm:text-2xl md:text-3xl font-semibold">
       0{step.id}
     </span>
@@ -78,7 +77,7 @@ const StepCard = ({ step }) => (
       <h1 className="h1Text text-base sm:text-lg md:text-[24px] font-bold">
         {step.label}
       </h1>
-      <p className="pText sm:pTextSm md:pTextLg text-text/85 group-hover:text-white">
+      <p className="pText sm:pTextSm md:pTextLg text-text/85 group-hover:text-white dark:text-gray-300">
         {step.content}
       </p>
     </div>

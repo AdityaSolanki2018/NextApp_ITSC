@@ -2,87 +2,99 @@
 
 import React from "react";
 import Container from "@/components/Container";
-
 import Image from "next/image";
 import { services } from "@/constants/dummy";
 import Button from "../Button";
 import { FaArrowRightLong } from "react-icons/fa6";
-import {motion} from "framer-motion"
+import { motion } from "framer-motion";
+import { useTheme } from "next-themes";
 
 const ServicesSec = () => {
+  const { theme } = useTheme();
+
   return (
-    <div id="Services" className="relative bg-gradient-to-br from-blue  to-darkBlue py-12 md:py-20">
-      <Container 
-        textAllign={"text-center text-white md:px-24 mx-auto"}
-        title={"Our services"}
-        h1={
-          "Top-Rated IT Services in Delhi NCR – Sales & Support."
-        }
+    <div
+      id="Services"
+      className="relative py-16 md:py-24 bg-gradient-to-br from-blue to-darkBlue dark:from-gray-900 dark:to-gray-800 text-white"
+    >
+      <Container
+        textAllign={"text-center md:px-24 mx-auto"}
+        title={"Our Services"}
+        h1={"Top-Rated IT Services in Delhi NCR – Sales & Support."}
         h2={
           "From IT Support to Security Systems – We’ve Got Your Tech Needs Covered: Laptops, Servers, Networking, CCTV, EM Locks, Biometric Access, Solar Panels & More."
         }
       />
 
-      {/* Decorative Image for Mobile */}
-      <Image
-        src={"/images/homeimg.png"}
-        width={150}
-        height={80}
-        alt="illus"
-        className="absolute -right-0 md:hidden -top-16 z-0"
-      />
-      <div className="mt-8 *:mx-auto md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-10 lg:gap-8 lg:px-16">
-        {services.slice(0, 5).map((service) => (
+      <div className="grid gap-8 px-6 mt-12 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:px-16">
+        {services.slice(0, 6).map((service) => (
           <Card service={service} key={service.id} />
         ))}
       </div>
 
-      {/* Decorative Image for Larger Screens */}
-      <Image
-        src={"/images/homeimg.png"}
-        width={500}
-        height={400}
+      {/* Decorative Image */}
+      {/* <Image
+        src={"/images/decor.png"}
+       width={400}
+        height={300}
         alt="illus"
-        className="absolute hidden md:block -right-8 lg:-right-12 -bottom-14 w-[500px] md:h-[350px] z-0"
-      />
+        className="absolute hidden md:block -right-12 -bottom-14 w-[400px] h-[300px] opacity-90  pointer-events-none hover:scale-110 transition-transform duration-500 ease-in-out"
+      />  */}
     </div>
   );
 };
 
 export default ServicesSec;
 
-const Card = ({ service,key }) => {
+const Card = ({ service }) => {
   return (
-    <div
-      key={key}
-      className="group relative overflow-hidden bg-white flex flex-col items-start mt-2 pb-1 w-[345px] lg:w-[380px] lg:h-[350px] hover:shadow-md hover:shadow-text/70 "
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="bg-white dark:bg-gray-900 shadow-lg rounded-xl overflow-hidden flex flex-col justify-between hover:scale-[1.03] transition-transform duration-300"
     >
-        <motion.div
-          initial={{ y: -80, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1, transition: { duration: 0.2 } }}
-          className="absolute opacity-0 -top-20 -left-5 -right-5 group-hover:opacity-100 group-hover:top-0 transition-all duration-500 ease-in-out h-[190px] bg-gradient-to-b from-blue to-darkBlue px-14 text-center items-center justify-center pt-12 h2Text rounded-b-full text-solarYellow"
-        >
-          {" "}
-          {service.name}
-        </motion.div>
-      <Image
-        src={service.src}
-        width={345}
-        height={215}
-        alt="s1"
-        className="w-full"
-      />
-      <p className="pText flex-1 lg:pTextLg text-wrap px-3 mt-2">
-        {service.desc}
-      </p>
+      <div className="relative w-full h-48 md:h-56 overflow-hidden group">
+        <Image
+          src={service.src}
+          alt={service.name}
+          fill
+          className="object-cover object-center group-hover:scale-110 transition-transform duration-500 ease-in-out"
+        />
+        <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 via-transparent to-transparent px-4 py-2">
+          <h3 className="text-xl md:text-xl font-bold text-black bg-white rounded-xl drop-shadow-lg">
+            {service.name}
+          </h3>
+        </div>
+      </div>
 
-      <Button
-        variant={"sec"}
-        text={"Learn More"}
-        icon={
-          <FaArrowRightLong className="text-solarYellow inline-flex ml-2 size-5" />
-        }
-      />
-    </div>
+      {/* <div className="relative w-full h-48 md:h-56 overflow-hidden">
+       <Image
+          src={service.src}
+           alt={service.name}
+          fill
+          className="object-cover object-center"
+        />
+        <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 via-transparent to-transparent px-4 py-2">
+          <h3 className="text-lg md:text-xl font-bold text-white drop-shadow-sm">
+            {service.name}
+          </h3>
+        </div>
+      </div> */}
+
+      <div className="p-4 flex flex-col justify-between gap-3">
+        <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed line-clamp-3">
+          {service.desc}
+        </p>
+
+        <Button
+          variant={"sec"}
+          text={"Learn More"}
+          icon={
+            <FaArrowRightLong className="text-solarYellow inline-flex ml-2 size-5" />
+          }
+        />
+      </div>
+    </motion.div>
   );
 };
