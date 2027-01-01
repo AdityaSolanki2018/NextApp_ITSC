@@ -17,7 +17,7 @@ const Footer = () => {
       <div className="">
         <h2 className="h1Text md:pb-2">About us</h2>
         <p className="pText md:pTextLg border-b border-white/30 py-2 text-white">
-          Established in 2015, with 12+ years in business. Our founder brings 25+ years of IT industry experience.
+          Established in 2018, with 8+ years in business. Our founder brings 25+ years of IT industry experience.
         </p>
         <p className="pt-3 text-white">
           Copyright © 2027 IT Solutions & Consultancy. All rights reserved.
@@ -45,9 +45,17 @@ const Footer = () => {
           <MdEmail className="inline-flex size-6 mr-1 shrink-0" />
           <a href="mailto:mahesh.solanki@gmail.com" className="break-all">mahesh.solanki@gmail.com</a>
         </p>
+        <p className="pt-2 lowercase pText md:pTextLg text-white flex items-center">
+          <MdEmail className="inline-flex size-6 mr-1 shrink-0" />
+          <a href="mailto:support@itsolutionconsultancy.in" className="break-all">support@itsolutionconsultancy.in</a>
+        </p>
         <p className="pText md:pTextLg pt-2 text-white flex items-center">
           <FaPhone className="inline-flex size-5 mr-2" />
           <a href="tel:+919818646026">9818646026</a>
+        </p>
+        <p className="pText md:pTextLg pt-2 text-white flex items-center">
+          <FaPhone className="inline-flex size-5 mr-2" />
+          <a href="tel:+919319454804">9319454804</a>
         </p>
       </div>
     </div>

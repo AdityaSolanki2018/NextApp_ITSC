@@ -98,7 +98,7 @@ export default function AboutStatistics() {
           </h3>
           <div className="flex gap-4 items-center text-lg font-semibold">
             <AnimatedDiv
-              width="60s%"
+              width="60%"
               duration={1}
               delay={0.2}
               bgColor="bg-darkBlue"

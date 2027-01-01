@@ -49,7 +49,7 @@ export default async function ServicePage({ params }) {
           {page.sections.map(section => <section key={section.heading}><h2 className="text-2xl font-bold mb-3 text-darkBlue dark:text-white">{section.heading}</h2><p>{section.text}</p></section>)}
           <section className="border-t pt-7">
             <h2 className="text-2xl font-bold mb-3 text-darkBlue dark:text-white">Discuss your project with ITSC</h2>
-            <p>IT Solutions & Consultancy was established in 2015 and serves enquiries from Faridabad, Delhi, Noida and Gurugram. Our registered office is at B-210, Ground Floor, Veer Complex, Green Field Colony, Faridabad, Haryana 121010. Our founder brings 25+ years of IT industry experience, including his work before establishing the company.</p>
+            <p>IT Solutions & Consultancy was established in 2018 and serves enquiries from Faridabad, Delhi, Noida and Gurugram. Our registered office is at B-210, Ground Floor, Veer Complex, Green Field Colony, Faridabad, Haryana 121010. Our founder brings 25+ years of IT industry experience, including his work before establishing the company.</p>
             <p className="mt-3">When contacting us, tell us your site location, project deadline, existing equipment and any specific requirements you have. Providing this information early helps the team understand the scope and prepare an appropriate proposal. You can reach us Monday to Saturday, 9 AM to 6 PM, or send an enquiry through the website. Final availability, pricing, service coverage and support arrangements can be confirmed with our team.</p>
             <Link href="/contact#query-form" className="inline-block mt-5 bg-darkBlue text-white rounded-md px-5 py-3">Submit an enquiry</Link>
           </section>

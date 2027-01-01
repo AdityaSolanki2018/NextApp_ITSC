@@ -25,7 +25,7 @@ export default function CompanyOverview() {
           </div>
         </div>
         <div className="relative mx-auto max-w-2xl rounded-md border-4 border-white bg-[#087399] p-5 text-center text-white shadow-md sm:p-6">
-          <p className="text-base leading-relaxed">Founded in 2015, IT Solutions &amp; Consultancy has installed 2000+ CCTV cameras and partnered with various organisations. Trusted by customers for high-quality, genuine products and equipment, excellent support from our expert IT team, and fast and exceptional service.</p>
+          <p className="text-base leading-relaxed">Founded in 2018, IT Solutions &amp; Consultancy has installed 2000+ CCTV cameras and partnered with various organisations. Trusted by customers for high-quality, genuine products and equipment, excellent support from our expert IT team, and fast and exceptional service.</p>
         </div>
       </div>
     </section>

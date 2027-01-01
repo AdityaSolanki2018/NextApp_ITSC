@@ -25,13 +25,13 @@ export default function ContactCards() {
         icon: "/icons/Phone.svg",
         title: "Phone Number",
         desc: "Enquiry: 9818646026",
-        text: "Customer support: 7827124622",
+        text: "Customer support: 9319454804",
         bg: "bg-[#087399]",
       }, {
         icon: "/icons/emailsvg.svg",
         title: "Email",
         desc: "mahesh.solanki@gmail.com",
-        text: "info@itsolutionconsultancy.com",
+        text: "support@itsolutionconsultancy.in",
         bg: "bg-darkBlue md:bg-[#087399]",
       }, {
         icon: "/icons/timingsvg.svg",
@@ -52,7 +52,7 @@ export default function ContactCards() {
           <Image src={card.icon} alt={card.title} width={50} height={50} />
           <h2 className="text-2xl font-semibold mt-3">{card.title}</h2>
           <p className="mt-2">{card.title === "Phone Number" ? <a href="tel:+919818646026">{card.desc}</a> : card.desc}</p>
-          {card.text && <p className="mt-1">{card.title === "Phone Number" ? <a href="tel:+917827124622">{card.text}</a> : card.text}</p>}
+          {card.text && <p className="mt-1">{card.title === "Phone Number" ? <a href="tel:+919319454804">{card.text}</a> : card.text}</p>}
         </motion.div>
       ))}
     </div>
