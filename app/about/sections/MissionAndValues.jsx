@@ -1,157 +1,38 @@
 import Image from "next/image";
 import Container from "@/components/Container";
 
+const values = [
+  { title: "Security", icon: "sustainability", description: "Driving solutions that prioritize your security." },
+  { title: "Innovation", icon: "innovation", description: "Constantly evolving to offer state-of-the-art IT technologies." },
+  { title: "Customer-centric approach", icon: "customer-centric", description: "Ensuring customer satisfaction through dedicated support and quality solutions." },
+  { title: "Integrity", icon: "integrity", description: "Building trust through transparent practices and reliable services." },
+  { title: "Providing value", icon: "integrity", description: "Partnering with customers and stakeholders to achieve shared goals and provide value." },
+];
+
 export default function MissionAndValues() {
   return (
-    <section
-      id="Mission"
-      style={{ backgroundImage: "url('/images/abgimg.jpg')" }}
-      className="relative py-10 sm:py-14 lg:py-20 min-h-[600px] my-[50px] md:my-[100px]  bg-cover bg-center bg-no-repeat  z-10  mx-auto text-center px-4 sm:px-6 lg:px-8 text-white"
-    >
-      {/* Overlay */}
-      <div className="bg-black/50 hidden md:block absolute inset-0"></div>
-      {/* image blob */}
-      <Container
-        title={"Our Mission and Values"}
-        h1={<span>Driven By Purpose, Guided By Principles.</span>}
-        h2={
-          "To be the leading provider of innovative IT solutions that empower communities and industries to  seamlessly."
-        }
-        textAllign={"text-center"}
-      />
-
-      {/* Values Section */}
-      <div className="flex flex-wrap flex-col md:absolute md:mt-28 md:left-28 z-50  items-center justify-center md:flex-row  gap-4 md:gap-8 mx-auto py-10 my-[60px] *:h-[260px] *:w-[300px] bg-cyan-100 sm:bg-transparent">
-        {/* Card 1 */}
-        <div className="group lg:motion-preset-oscillate motion-duration-2000   hover:bg-blue hover:text-white bg-[#FAFAFA] text-black p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 ">
-          <div className="flex justify-center mb-4">
-            <Image
-              src={"/icons/sustainability-icon.svg"}
-              width={80}
-              height={80}
-              alt="Security"
-              className="group-hover:hidden"
-            />
-            <Image
-              src={"/icons/sustainabilityWhite-icon.svg"}
-              width={80}
-              height={80}
-              alt="Security"
-              className="group-hover:block hidden"
-            />
-          </div>
-          <h3 className="text-base sm:text-2xl font-bold mb-2 h1Text mt-2">
-            Security
-          </h3>
-          <p className=" group-hover:text-white pText">
-            Driving solutions that prioritize your security.
-          </p>
-        </div>
-
-        {/* Card 2 */}
-        <div className="group lg:motion-preset-oscillate motion-duration-2000  hover:bg-darkBlue hover:text-white bg-[#FAFAFA] text-black p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 ">
-          <div className="flex justify-center mb-4">
-            <Image
-              src={"/icons/innovation-icon.svg"}
-              width={80}
-              height={80}
-              alt="Innovation"
-              className="group-hover:hidden"
-            />
-            <Image
-              src={"/icons/innovationWhite-icon.svg"}
-              width={80}
-              height={80}
-              alt="Innovation"
-              className="group-hover:block hidden"
-            />
-          </div>
-          <h3 className="text-base sm:text-2xl font-bold mb-2 h1Text mt-2">
-            Innovation
-          </h3>
-          <p className="text-sm sm:text-base text-gray-600 group-hover:text-white pText">
-            Constantly evolving to offer state-of-the-art IT technologies.
-          </p>
-        </div>
-
-        {/* Card 3 */}
-        <div className=" group lg:motion-preset-oscillate motion-duration-2000 hover:bg-blue hover:text-white bg-[#FAFAFA] text-black p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 ">
-          <div className="flex justify-center mb-4">
-            <Image
-              src={"/icons/customer-centric-icon.svg"}
-              width={85}
-              height={85}
-              alt="Customer-Centric Approach"
-              className="group-hover:hidden"
-            />
-            <Image
-              src={"/icons/customer-centricWhite-icon.svg"}
-              width={80}
-              height={80}
-              alt="Customer-Centric Approach"
-              className="group-hover:block hidden"
-            />
-          </div>
-          <h3 className="text-base sm:text-2xl font-bold mb-2 h1Text mt-2">
-            Customer-Centric Approach
-          </h3>
-          <p className="text-sm sm:text-base text-gray-600 group-hover:text-white pText">
-            Ensuring customer satisfaction through dedicated support and
-            quality solutions.{" "}
-          </p>
-        </div>
-
-        {/* Card 4 */}
-        <div className="group lg:motion-preset-oscillate motion-duration-2000  hover:bg-darkBlue hover:text-white bg-[#FAFAFA] text-black p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 ">
-          <div className="flex justify-center mb-4">
-            <Image
-              src={"/icons/integrity-icon.svg"}
-              width={80}
-              height={80}
-              alt="Integrity"
-              className="group-hover:hidden"
-            />
-            <Image
-              src={"/icons/integrityWhite-icon.svg"}
-              width={80}
-              height={80}
-              alt="Integrity"
-              className="group-hover:block hidden"
-            />
-          </div>
-          <h3 className="text-base sm:text-2xl font-bold mb-2 h1Text mt-2">
-            Integrity
-          </h3>
-          <p className="text-sm sm:text-base text-gray-600 group-hover:text-white pText">
-            Building trust through transparent practices and reliable services
-          </p>
-        </div>
-
-        {/* Card 5 */}
-        <div className="group lg:motion-preset-oscillate motion-duration-2000  hover:bg-blue hover:text-white bg-[#FAFAFA] text-black p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 ">
-          <div className="flex justify-center mb-4">
-            <Image
-              src={"/icons/integrity-icon.svg"}
-              width={80}
-              height={80}
-              alt="Providing Value"
-              className="group-hover:hidden"
-            />
-            <Image
-              src={"/icons/integrityWhite-icon.svg"}
-              width={80}
-              height={80}
-              alt="Providing Value"
-              className="group-hover:block hidden"
-            />
-          </div>
-          <h3 className="text-base sm:text-2xl font-bold mb-2 h1Text mt-2">
-            Providing Value
-          </h3>
-          <p className="text-sm sm:text-base text-gray-600 group-hover:text-white pText">
-            Partnering with customers and stakeholders to achieve shared goals
-            and provide value.
-          </p>
+    <section id="Mission" className="relative isolate my-12 overflow-hidden bg-darkBlue px-5 py-12 text-center text-white sm:px-8 lg:my-20 lg:py-20">
+      <Image src="/images/abgimg.jpg" alt="" fill quality={60} sizes="100vw" className="-z-20 object-cover" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/65" />
+      <div className="mx-auto max-w-6xl">
+        <Container
+          onDark
+          title="Our mission and values"
+          h1="Driven by purpose, guided by principles."
+          h2="To be a leading provider of innovative IT solutions that empower communities and industries to operate seamlessly."
+          textAllign="text-center"
+        />
+        <div className="mt-12 flex flex-wrap justify-center gap-5 sm:gap-6">
+          {values.map((value, index) => (
+            <article key={value.title} className={`group flex min-h-64 w-full min-w-0 max-w-[340px] flex-col items-center rounded-lg bg-[#FAFAFA] p-6 text-slate-900 shadow-lg transition-colors sm:w-[calc(50%_-_0.75rem)] lg:w-[calc(33.333%_-_1rem)] ${index % 2 ? "hover:bg-darkBlue" : "hover:bg-[#087399]"} hover:text-white`}>
+              <div className="relative mb-4 size-20 shrink-0">
+                <Image src={`/icons/${value.icon}-icon.svg`} alt="" fill sizes="80px" className="group-hover:opacity-0" />
+                <Image src={`/icons/${value.icon}White-icon.svg`} alt="" fill sizes="80px" className="opacity-0 group-hover:opacity-100" />
+              </div>
+              <h3 className="text-xl font-bold leading-snug sm:text-2xl break-words">{value.title}</h3>
+              <p className="mt-3 text-base leading-relaxed text-slate-700 group-hover:text-white">{value.description}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

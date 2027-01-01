@@ -1,6 +1,7 @@
 import os
 import secrets
 import logging
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
@@ -11,9 +12,22 @@ from pydantic import BaseModel, Field, StringConstraints
 from typing import Annotated
 
 load_dotenv(Path(__file__).with_name(".env"))
-from rag import answer, fallback, knowledge
+from rag import answer, fallback, knowledge, vector_store
 
-app = FastAPI(title="ITSC RAG API")
+@asynccontextmanager
+async def lifespan(app):
+    if os.getenv("ITSC_ENV") == "production":
+        if len(os.getenv("BACKEND_API_KEY", "")) < 32:
+            raise RuntimeError("Configure a private BACKEND_API_KEY for production")
+        if os.getenv("OPENAI_API_KEY", "") in ("", "test-key"):
+            raise RuntimeError("Configure OPENAI_API_KEY for production")
+        vector_store()
+    yield
+
+
+app = FastAPI(title="ITSC RAG API", lifespan=lifespan,
+              docs_url=None if os.getenv("ITSC_ENV") == "production" else "/docs",
+              redoc_url=None if os.getenv("ITSC_ENV") == "production" else "/redoc")
 app.add_middleware(CORSMiddleware,
     allow_origins=[origin.strip() for origin in os.getenv("ALLOWED_ORIGINS", "").split(",") if origin.strip()],
     allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-API-Key"])

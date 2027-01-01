@@ -1,55 +1,23 @@
-"use client";
-
 import Image from "next/image";
 import Container from "@/components/Container";
 import { FaFacebook } from "react-icons/fa6";
-import { motion } from "framer-motion";
 
 export default function Leadership() {
   return (
-    <section className="md:-mt-20 flex flex-col items-center bg-blue py-8 md:py-20 px-6 md:px-[50px] lg:px-[150px]">
-      <Container
-        title={"Leaders"}
-        h1={"The People Powering IT Solutions"}
-        textAllign={"text-center md:px-36"}
-      />
-      <div className="flex flex-col md:flex-row items-center justify-center gap-8  md:gap-28 my-16">
-        <div className="group flex flex-col justify-center items-center">
-          {/* Fixed size container to avoid layout shifting */}
-          <div className="relative flex items-center justify-center w-[230px] md:w-[250px] md:h-[250px] h-[230px] border rounded-full border-deepTeal group-hover:bg-deepTeal bg-skyBlue p-1 overflow-hidden">
-            {/* Animated Image */}
-            <motion.div
-              className="rounded-full overflow-hidden"
-              initial={{ width: 200, height: 200 }}
-              whileHover={{ width: 185, height: 198 }}
-              transition={{ duration: 0.5 }}
-            >
-              <Image
-                src={"/images/Founder.jpg"}
-                width={215}
-                height={215}
-                alt="user"
-                className="rounded-full"
-              />
-            </motion.div>
-
-            {/* Animated Icon Div */}
-            <motion.div
-              className="absolute right-2 space-y-7 text-white hidden group-hover:block"
-              initial={{ opacity: 0 }}
-              whileHover={{ opacity: 1 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.5 }}
-            >
-              <FaFacebook className="-ml-1 size-6" />
-              <FaFacebook className="ml-3 size-6" />
-              <FaFacebook className="-ml-1 size-6" />
-            </motion.div>
+    <section className="flex flex-col items-center bg-[#075b78] py-8 text-white md:py-20 px-6 md:px-[50px] lg:px-[150px]">
+      <Container onDark title="Leaders" h1="The People Powering IT Solutions" textAllign="text-center" />
+      <div className="group flex flex-col items-center gap-3 my-12">
+        <div className="relative flex size-[230px] max-w-full items-center justify-center overflow-hidden rounded-full border border-deepTeal bg-skyBlue p-1 group-hover:bg-deepTeal md:size-[250px]">
+          <div className="relative size-[200px] max-w-full overflow-hidden rounded-full transition-transform duration-500 group-hover:scale-95">
+            <Image src="/images/Founder.jpg" alt="Mr. Mahesh Singh Solanki, founder of ITSC" fill sizes="200px" className="object-cover" />
           </div>
-          <div className="text-center mt-2">
-            <h5 className="font-semibold">Mr. Mahesh Singh Solanki</h5>
-            <h6 className="font-thin">Founder</h6>
+          <div aria-hidden="true" className="pointer-events-none absolute right-2 space-y-7 text-white opacity-0 transition-opacity group-hover:opacity-100">
+            <FaFacebook className="-ml-1 size-6" /><FaFacebook className="ml-3 size-6" /><FaFacebook className="-ml-1 size-6" />
           </div>
+        </div>
+        <div className="text-center">
+          <h3 className="font-semibold">Mr. Mahesh Singh Solanki</h3>
+          <p>Founder · 25+ years of IT industry experience</p>
         </div>
       </div>
     </section>

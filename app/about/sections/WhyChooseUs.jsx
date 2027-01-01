@@ -3,8 +3,11 @@
 import Image from "next/image";
 import Container from "@/components/Container";
 import Slider from "react-slick";
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import "./why-choose-us.css";
 
 const settings = {
   dots: true,
@@ -12,9 +15,12 @@ const settings = {
   autoplay: true,
   autoplaySpeed: 4000,
   //  speed: 500,
-  slidesToShow: 3, // Show 3 slides on larger screens
+  slidesToShow: 3,
+  pauseOnHover: true,
+  pauseOnFocus: true,
   slidesToScroll: 1,
   responsive: [
+    { breakpoint: 1100, settings: { slidesToShow: 2, slidesToScroll: 1 } },
     {
       breakpoint: 768, // For screens smaller than 768px (md and below)
       settings: {
@@ -30,21 +36,30 @@ const settings = {
 };
 
 export default function WhyChooseUs() {
+  const sliderRef = useRef(null);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
+  }, []);
+  useEffect(() => {
+    if (paused) sliderRef.current?.slickPause();
+    else sliderRef.current?.slickPlay();
+  }, [paused]);
   return (
     <section
       id="WhyUs"
-      className="my-[50px] md:my-48 px-6 md:px-[50px] lg:px-[150px]"
+      className="my-[50px] md:my-16 px-5 sm:px-8 lg:px-16"
     >
       <Container
         title={"Why Choose Us"}
-        h1={<span>Why We're The Best Choice For Expert IT Solutions</span>}
-        h2={"Discover How We Stand Out In The World Of Renewable Energy"}
+        h1={<span>Why choose us for IT solutions</span>}
+        h2={"Tailored IT infrastructure and responsive customer support"}
         textAllign={"text-center "}
       />
       <div className="slider-container">
-        <Slider className="py-10" {...settings}>
+        <Slider ref={sliderRef} className="py-10" {...settings} autoplay={!paused}>
           {/* Card 1 */}
-          <div className="border-blue border-2 bg-[#FAFAFA] dark:bg-gray-800 text-black p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 min-w-[80px] h-[260px]">
+          <div className="border-blue border-2 bg-[#FAFAFA] dark:bg-gray-800 text-black p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 min-w-0 break-words h-auto min-h-[300px]">
             <div className="flex justify-center mb-4">
               <Image
                 src={"/icons/sketch.png"}
@@ -103,6 +118,9 @@ export default function WhyChooseUs() {
             </p>
           </div>
         </Slider>
+        <button type="button" onClick={() => setPaused(value => !value)} aria-label={paused ? "Play benefits carousel" : "Pause benefits carousel"} className="mx-auto mt-3 flex min-h-10 min-w-10 items-center justify-center rounded-full bg-gray-100 text-darkBlue dark:bg-gray-700 dark:text-white">
+          {paused ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}
+        </button>
       </div>
     </section>
   );

@@ -2,13 +2,11 @@
 
 import Image from "next/image";
 import Container from "@/components/Container";
-import { motion, useAnimation } from "framer-motion";
-import { useEffect } from "react";
 import { useInView } from "react-intersection-observer";
 
 export default function AboutStatistics() {
   return (
-    <section className="my-8 relative flex flex-col gap-6 md:items-end md:flex-row items-center px-8 md:px-28  py-8 md:py-16 ">
+    <section className="my-8 relative flex flex-col gap-6 lg:items-end lg:flex-row items-center px-5 sm:px-8 lg:px-16  py-8 md:py-16 ">
       {/* <Image
         src={"/icons/cctv.svg"}
         width={150}
@@ -24,7 +22,7 @@ export default function AboutStatistics() {
         className="md:block hidden absolute -top-20 right-0"
       />
 
-      <div className="md:max-w-[700px] space-y-6">
+      <div className="min-w-0 w-full lg:max-w-[700px] space-y-6">
         <Container
           title={"Our Statistics"}
           h1={"Our Impact in Numbers"}
@@ -39,73 +37,73 @@ export default function AboutStatistics() {
           className="md:block hidden"
         />
       </div>
-      <div className="flex flex-col md:mt-28 mt-6 gap-4">
+      <div className="min-w-0 w-full flex flex-col lg:mt-28 mt-6 gap-4">
         <div>
-          <h4 className="md:h2Text  md:mb-3 mb-1 text-lg">
+          <h3 className="md:h2Text  md:mb-3 mb-1 text-lg">
             Projects Completed
-          </h4>
-          <div className="flex gap-4 items-center text-lg font-semibold">
+          </h3>
+          <div className="flex min-w-0 gap-4 items-center text-lg font-semibold">
             <AnimatedDiv
               width="100%"
               duration={1}
               delay={0.2}
               bgColor="bg-blue"
             />
-            <span>5000+</span>
+            <span>1500+</span>
           </div>
         </div>
         <div>
-          <h4 className="md:h2Text  md:mb-3 mb-1 text-lg">Happy Customers</h4>
+          <h3 className="md:h2Text  md:mb-3 mb-1 text-lg">Happy Customers</h3>
           <div className="flex gap-4 items-center text-lg font-semibold">
             <AnimatedDiv
-              width="80%"
+              width="100%"
               duration={1}
               delay={0.2}
               bgColor="bg-red-500"
             />
 
-            <span>4000+</span>
+            <span>1500+</span>
           </div>
         </div>
         <div>
-          <h4 className="md:h2Text  md:mb-3 mb-1 text-lg">
-            Secutity Solutions Provided
-          </h4>
+          <h3 className="md:h2Text  md:mb-3 mb-1 text-lg">
+            Security solutions provided
+          </h3>
           <div className="flex gap-4 items-center text-lg font-semibold">
             <AnimatedDiv
-              width="60%"
+              width="40%"
               duration={1.5}
               delay={0.3}
               bgColor="bg-green"
             />
 
-            <span>3000+</span>
+            <span>600+</span>
           </div>
         </div>
         <div>
-          <h4 className="md:h2Text  md:mb-3 mb-1 text-lg">Businesses Digitalized</h4>
+          <h3 className="md:h2Text  md:mb-3 mb-1 text-lg">Businesses digitalized</h3>
           <div className="flex gap-4 items-center text-lg font-semibold">
             <AnimatedDiv
-              width="10%"
+              width="20%"
               duration={1}
               delay={0.2}
               // bgColor="bg-red-500"
             />
-            <span>500+</span>
+            <span>250+</span>
           </div>
         </div>
         <div>
-          <h4 className="md:h2Text  md:mb-3 mb-1 text-lg">
+          <h3 className="md:h2Text  md:mb-3 mb-1 text-lg">
             Facilities Secured with CCTV
-          </h4>
+          </h3>
           <div className="flex gap-4 items-center text-lg font-semibold">
             <AnimatedDiv
-              width="60%"
+              width="60s%"
               duration={1}
               delay={0.2}
               bgColor="bg-darkBlue"
             />
-            <span>3000+</span>
+            <span>750+</span>
           </div>
         </div>
       </div>
@@ -119,25 +117,13 @@ const AnimatedDiv = ({
   delay = 0.3,
   bgColor = "bg-deepTeal",
 }) => {
-  const controls = useAnimation();
-  const [ref, inView] = useInView({ threshold: 0.5 });
-
-  useEffect(() => {
-    if (inView) {
-      controls.start({
-        width,
-        transition: { duration, delay },
-      });
-    }
-  }, [inView, controls, width, duration, delay]);
-
+  const [ref, inView] = useInView({ threshold: 0.5, triggerOnce: true });
   return (
-    <div className="md:min-w-[400px] w-[250px] relative block h-4 md:h-9 rounded-sm bg-text/5 overflow-hidden">
-      <motion.div
-        ref={ref}
-        className={`absolute left-0 h-full ${bgColor}`}
-        initial={{ width: "0%" }}
-        animate={controls}
+    <div ref={ref} className="min-w-0 flex-1 w-full relative h-4 md:h-9 rounded-sm bg-text/5 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className={`absolute left-0 h-full ${bgColor} motion-safe:transition-[width] motion-safe:ease-out`}
+        style={{ width: inView ? width : "0%", transitionDuration: `${duration}s`, transitionDelay: `${delay}s` }}
       />
     </div>
   );

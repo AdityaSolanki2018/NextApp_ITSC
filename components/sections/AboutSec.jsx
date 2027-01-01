@@ -1,47 +1,34 @@
 import React from "react";
 import Conatiner from "../Container";
-import Button from "../Button";
 import { FaArrowRightLong } from "react-icons/fa6";
 import Link from "next/link";
 
 const AboutSec = () => {
   return (
-    <div id="About" className="mt-20 px-6 lg:px-20 max-w-[920px]">
+    <div id="About" className="min-w-0 w-full max-w-[920px] text-center lg:text-left">
       <Conatiner
         title={"About us"}
         h2={
           <ul>
             <li className="my-3">
-              At <Link href={"/aboutus"}>IT Solutions and Consultancy</Link>, our
-              mission is to make{" "}
-              <a
-                target="_blank"
-                href="https://en.wikipedia.org/wiki/Solar_energy"
-              >
-                help your business go digital
-              </a>{" "}
-              by providing the best IT services.
+              At <Link href={"/about"}>IT Solutions and Consultancy</Link>, our
+              mission is to help your business go digital by providing reliable IT services.
             </li>
             <li className="mb-3">
-              We transform your business by provining the best secutity, networking and server support.
+              We transform your business by providing the best security, networking and server support.
             </li>
           </ul>
         }
         h1={
           <span>
-            Powering <span className="text-blue"> Businesses, </span>
-            towards a Brighter Tomorrow
+            Powering <span className="text-[#087399] dark:text-lightBlue"> businesses, </span>
+            towards a brighter tomorrow
           </span>
         }
-        textAllign={"text-center md:text-start"}
+        textAllign={"text-center lg:text-start break-words"}
       />
-      <Link href={"/aboutus"}>
-        <Button
-          text={"More about us"}
-          icon={
-            <FaArrowRightLong className="text-white inline-flex ml-2 size-5" />
-          }
-        />
+      <Link href="/about" className="inline-flex items-center gap-2 rounded-md bg-[#087da3] px-5 py-2 text-white">
+        More about us <FaArrowRightLong aria-hidden="true" className="size-5" />
       </Link>
     </div>
   );

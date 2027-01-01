@@ -36,7 +36,7 @@ const QueryForm = () => {
       >
         <Container
           title={"Query section"}
-          h1={"Got Questions? We’re Here to Help You Go Solar!"}
+          h1={"Got questions? We’re here to help with your IT needs."}
           textAllign={"text-center px-20 pb-8"}
         />
         <div className="md:flex items-center px-10 md:px-28 *:my-2 *:md:my-0 *:w-full gap-4 *:border *:rounded *:flex *:items-center *:p-2.5 *:gap-2 *:border-white/50 ">
@@ -126,10 +126,9 @@ const QueryForm = () => {
           />
         </div>
         <div className="float-right flex items-center gap-6 md:py-3 py-2  px-10 md:px-28">
-          <button type="button">
-            <FiPhoneCall className="inline-flex size-5 md:size-6 mr-2" />
-            <span className="text-lg">9312644140</span>
-          </button>
+          <a href="tel:+919818646026"><FiPhoneCall className="inline-flex size-5 md:size-6 mr-2" />
+            <span className="text-lg">9818646026</span>
+          </a>
           <button type="submit" disabled={loading}>
             <span className=" text-[16px] lg:text-[18px] ">Send Query</span>
             {/* {icon && icon} */}

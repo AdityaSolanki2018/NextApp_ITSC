@@ -2,6 +2,7 @@ import { SignJWT, jwtVerify } from "jose";
 import { timingSafeEqual, createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { SITE_URL } from "@/lib/seo";
 
 const secret = process.env.ITSC_ADMIN_KEY || "";
 const key = new TextEncoder().encode(secret);
@@ -51,9 +52,11 @@ export async function GET(req) {
   }
 }
 export async function POST(req) {
+  const allowedOrigin = process.env.NODE_ENV === "production"
+    ? process.env.ITSC_SITE_ORIGIN || SITE_URL
+    : req.nextUrl.protocol + "//" + req.headers.get("host");
   if (
-    req.headers.get("origin") !==
-      req.nextUrl.protocol + "//" + req.headers.get("host") ||
+    req.headers.get("origin") !== allowedOrigin ||
     req.headers.get("content-type") !== "application/json"
   )
     return reply({}, 403);

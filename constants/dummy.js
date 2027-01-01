@@ -18,7 +18,7 @@ export const services = [
     name: "Networking",
     src: "/images/networking.jpg",
     desc: "We provide comprehensive networking solutions, from design to implementation and support, ensuring seamless connectivity.",
-    hoverText: "Nerworking",
+    hoverText: "Networking",
   },
   {
     id: 4,
@@ -26,7 +26,7 @@ export const services = [
 
     src: "/images/consulting.jpeg",
     desc: "Our IT consultancy services help businesses optimize their technology infrastructure, ensuring efficiency and scalability.",
-    hoverText: "IT Inftastructure Consultancy",
+    hoverText: "IT Infrastructure Consultancy",
   },
   {
     id: 5,
@@ -48,41 +48,41 @@ export const services = [
 export const workFlowStep = [
   {
     id: 1,
-    label: "DESIGN AND ANALYSIS",
+    label: "Design and analysis",
     content:
-      "Our project team works closely with customers to understand their needs and budget, then design a infrastucture using best to best industry-leading & quality products.",
+      "Our team assesses your site, requirements and budget to design an appropriate IT, network or CCTV infrastructure.",
   },
   {
     id: 2,
-    label: "SUPPLY",
+    label: "Equipment and supply",
     content:
-      "Based on the site analysis, we provide a detailed proposal outlining the best solar solutions for your needs, including system design, equipment selection, and cost estimates.",
+      "We prepare a proposal covering suitable equipment, installation scope and cost estimates.",
   },
   {
     id: 3,
-    label: "INSTALL AND MAINTAIN",
+    label: "Install and maintain",
     content:
-      "Installing new equipment, whether it is a new site or an existing line, Our technical team make it easy with their experiences and complete the task perfectly.",
+      "Our technical team deploys new equipment, integrates existing systems and plans ongoing maintenance.",
   },
   {
     id: 4,
-    label: "QUALITY CHECKS AND TESTING",
+    label: "Quality checks and testing",
     content:
-      "We always try to know what our customers want most and what our company does best. We focus on where those two meet, and that makes our buniness.",
+      "We test connectivity, security and system performance before handover, and discuss ongoing support requirements.",
   },
 ];
 
 export const testimonials = [
   {
     id: 1,
-    userName: "Suyash Deshpande",
+    userName: "Mr. Suyash Deshpande",
     profession: "Project Manager - Uniserved Tech Solutions Private Limited",
     feedback:
-      "We partnered with IT Solutions & Consultancy for our complete office network overhaul, covering both active and passive infrastructure. From the initial site survey and structured cabling (Cat6 and Fiber backbone) to rack dressing, device mounting and labelling, their field execution was clean and well-organized.Their engineers were responsive, stuck to the committed timeline, and provided clear network documentation during handover. A reliable implementation partner for any business looking to build or upgrade its IT backbone.We have implemented more than 50 different location network projects with IT Solutions & Consultancy.",
+      "We partnered with IT Solutions & Consultancy for our complete office network overhaul, covering both active and passive infrastructure. From the initial site survey and structured cabling (Cat6 and Fiber backbone) to rack dressing, device mounting and labelling, their field execution was clean and well-organized. Their engineers were responsive, stuck to the committed timeline, and provided clear network documentation during handover. A reliable implementation partner for any business looking to build or upgrade its IT backbone. We have implemented more than 50 different location network projects with IT Solutions & Consultancy.",
   },
   {
     id: 2,
-    userName: "Karan Arora",
+    userName: "Mr. Karan Arora",
     profession: "CMD - Keyman Locking Devices",
     feedback:
       "I recently had the opportunity to take services from IT Solutions & Consultancy, and I must say, they truly stand out when it comes to professionalism and service quality. From the very first interaction, their team was polite, especially the owner Mr. Mahesh, well-informed, and quick to understand exactly what I needed for my space. They guided me with the right solutions without trying to upsell anything unnecessary. Their pricing is genuine and transparent. The installation process was smooth, timely, and handled with care. They ensured that everything is working perfectly. What impressed me the most is their dedication to customer satisfaction. even after installation, they remained available for any support. Overall, their work is clean, behaviour is courteous, and the service is excellent. If any ask me for CCTV installation, I would definitely recommend IT Solutions & Consultancy. Friendly behaviour, swift service and through knowledge of work.",

@@ -1,42 +1,16 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 
 export default function ContactHero() {
   return (
-    <>
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/herobg1.png"
-          width={1920}
-          height={1080}
-          alt="Hero Background"
-          className="w-full h-[380px] md:h-[550px] object-cover opacity-100 dark:opacity-70"
-        />
+    <section className="relative isolate flex min-h-[380px] md:min-h-[550px] flex-col items-center justify-center gap-4 overflow-hidden px-5 pt-24 text-center">
+      <Image src="/images/Herobg1.png" alt="" fill priority fetchPriority="high" sizes="100vw" className="-z-20 object-cover" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-slate-950/50" />
+      <h1 className="h1Text md:h1TextLg text-solarYellow">Contact Us</h1>
+      <div className="flex items-center justify-center divide-x-4 divide-solarYellow *:px-3 h2Text md:h2TextLg">
+        <Link href="/" className="text-white hover:text-solarYellow transition">Home</Link>
+        <span className="text-solarYellow">Contact Us</span>
       </div>
-
-      {/* Page Heading */}
-      <div className="relative flex flex-col pt-32 md:pt-56 justify-center items-center gap-4 md:gap-8 z-20">
-        <motion.h1
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="h1Text md:h1TextLg text-solarYellow"
-        >
-          Contact Us
-        </motion.h1>
-        <div className="flex divide-x-4 divide-solarYellow *:px-3 md:h2TextLg h2Text">
-          <Link
-            href="/"
-            className="text-gray-600 dark:text-gray-300 hover:text-solarYellow transition"
-          >
-            Home
-          </Link>
-          <span className="text-solarYellow">Contact Us</span>
-        </div>
-      </div>
-    </>
+    </section>
   );
 }

@@ -20,7 +20,7 @@ const MapComponent = () => {
     >
       <button
         onClick={handleClick}
-        className="bg-solarYellow text-white px-6 py-3 rounded-lg shadow-md hover:scale-105 transition-transform"
+        className="bg-solarYellow text-darkBlue px-6 py-3 rounded-lg shadow-md hover:scale-105 transition-transform"
       >
         Get Directions on Google Maps
       </button>

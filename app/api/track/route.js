@@ -1,8 +1,9 @@
 import { db } from "@/lib/db";
+import { servicePages } from "@/constants/servicePages";
 
 export async function POST(request) {
   const data = await request.json().catch(() => null);
-  if (!["/", "/contact", "/about", "/gallery"].includes(data?.path))
+  if (!["/", "/contact", "/about", "/gallery", ...servicePages.map(page => `/${page.slug}`)].includes(data?.path))
     return new Response(null, { status: 400 });
   let referrer = null;
   try {

@@ -2,7 +2,6 @@
 
 import useInquiry from "@/lib/useInquiry";
 import React, { useState } from "react";
-import Image from "next/image";
 import Container from "../Container";
 import { FaPhone, FaUser } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
@@ -25,7 +24,7 @@ const QuerySec = () => {
   const { loading, handleSubmit } = useInquiry(query, setQuery);
 
   return (
-    <div id="query-form" className="relative flex justify-end px-8 md:px-24 my-8 scroll-mt-24">
+    <div id="query-form" className="relative flex justify-end px-4 sm:px-8 md:px-16 my-8 scroll-mt-24">
       {/* <Image
         src="/icons/query-svg.svg"
         width={300}
@@ -43,25 +42,27 @@ const QuerySec = () => {
 
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-2xl bg-gray-100 dark:bg-gray-800 p-6 rounded-lg shadow-md mx-auto"
+        className="w-full max-w-2xl bg-gray-100 dark:bg-gray-800 p-4 sm:p-6 rounded-lg shadow-md mx-auto"
       >
         <Container
           title="Query Section"
-          h1="Got Questions? We’re Here to Help You Go Digital!"
+          h1="Got questions? We’re here to help."
           textAllign="text-center"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
           <div className="flex items-center border rounded-md p-2 focus-within:border-teal-500">
             <FaUser className="text-gray-500 size-5 mr-2" />
             <input
               required
               type="text"
               name="name"
+              aria-label="Full name"
+              autoComplete="name"
               value={query.name}
               onChange={handleChange}
               placeholder="Full Name"
-              className="w-full outline-none bg-transparent"
+              className="min-w-0 w-full outline-none bg-transparent placeholder:text-gray-600 dark:placeholder:text-gray-300"
             />
           </div>
 
@@ -74,10 +75,11 @@ const QuerySec = () => {
               pattern="(?:\+?91[ \-]?)?[0-9](?:[ \-]?[0-9]){9}"
               title="Enter 10 digits, optionally prefixed with +91. Spaces and hyphens are allowed."
               name="number"
+              aria-label="Phone number"
               value={query.number}
               onChange={handleChange}
               placeholder="Phone Number"
-              className="w-full outline-none bg-transparent"
+              className="min-w-0 w-full outline-none bg-transparent placeholder:text-gray-600 dark:placeholder:text-gray-300"
             />
           </div>
 
@@ -90,10 +92,11 @@ const QuerySec = () => {
               pattern="[^@\s.]+(?:\.[^@\s.]+)*@[^@\s]+\.[A-Za-z]{2,}"
               title="Enter an email address like name@example.com."
               name="email"
+              aria-label="Email address"
               value={query.email}
               onChange={handleChange}
               placeholder="Email"
-              className="w-full outline-none bg-transparent"
+              className="min-w-0 w-full outline-none bg-transparent placeholder:text-gray-600 dark:placeholder:text-gray-300"
             />
           </div>
 
@@ -103,7 +106,7 @@ const QuerySec = () => {
               value={query.type}
               onChange={handleChange}
               aria-label="Type of inquiry"
-              className="w-full capitalize bg-transparent p-2.5 h-full text-gray-500 dark:text-gray-300 border rounded-md focus:border-teal-500 focus:outline-none"
+              className="w-full capitalize bg-transparent p-2.5 h-full text-gray-600 dark:text-gray-300 border rounded-md focus:border-teal-500 focus:outline-none"
             >
               <option value="" disabled hidden>
                 Type of inquiry
@@ -137,20 +140,21 @@ const QuerySec = () => {
         </div>
 
         {/* Text Area */}
-        <div className="border rounded-md p-2 focus-within:border-teal-500">
+        <div className="mt-4 border rounded-md p-2 focus-within:border-teal-500">
           <textarea
             required
             maxLength={5000}
             name="userQuery"
+            aria-label="Your inquiry"
             rows={4}
             value={query.userQuery}
             onChange={handleChange}
             placeholder="Tell us more about your needs or questions.."
-            className="w-full outline-none bg-transparent resize-none"
+            className="min-w-0 w-full outline-none bg-transparent placeholder:text-gray-600 dark:placeholder:text-gray-300 resize-none"
           />
         </div>
-        <div className="float-right md:py-3 py-2  px-10 md:px-28">
-          <Button text={loading ? "Sending..." : "Send Query"} />
+        <div className="flex justify-end pt-4">
+          <Button disabled={loading} text={loading ? "Sending..." : "Send Query"} />
         </div>
       </form>
     </div>

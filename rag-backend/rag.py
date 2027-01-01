@@ -1,5 +1,6 @@
 """Retrieve approved company answers and fail closed on unsupported questions."""
 import json
+import hashlib
 import os
 import re
 import unicodedata
@@ -7,6 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from langchain_chroma import Chroma
+import chromadb
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel
@@ -44,12 +46,29 @@ def knowledge():
     return json.loads((BASE / "knowledge/company.json").read_text(encoding="utf-8"))
 
 
+def knowledge_digest(records):
+    normalized = json.dumps(records, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+
+
 @lru_cache(maxsize=1)
 def vector_store():
+    model = os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small")
+    embeddings = OpenAIEmbeddings(model=model)
+    if os.getenv("ITSC_BUNDLED_INDEX") == "1":
+        seed = json.loads((BASE / "knowledge/index.json").read_text(encoding="utf-8"))
+        digest = knowledge_digest(knowledge())
+        if seed["model"] != model or seed["knowledge_sha256"] != digest:
+            raise ValueError("Bundled knowledge index must be rebuilt for this dataset and embedding model")
+        client = chromadb.EphemeralClient()
+        collection = client.get_or_create_collection("itsc_knowledge")
+        collection.upsert(ids=seed["ids"], documents=seed["documents"],
+                          metadatas=seed["metadatas"], embeddings=seed["embeddings"])
+        return Chroma(collection_name="itsc_knowledge", client=client, embedding_function=embeddings)
     return Chroma(
         collection_name="itsc_knowledge",
         persist_directory=str(BASE / "chroma_data"),
-        embedding_function=OpenAIEmbeddings(model=os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small")),
+        embedding_function=embeddings,
     )
 
 

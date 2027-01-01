@@ -1,7 +1,7 @@
 [
   {
     "id": "company",
-    "answer": "IT Solutions & Consultancy was founded in 2015. The company provides IT infrastructure, security, networking and server support. Its About page reports installations of over 2,000 CCTV cameras.",
+    "answer": "IT Solutions & Consultancy was founded in 2015. The company provides IT infrastructure, security, networking and server support. Its About page reports installations of over 2,000 CCTV cameras. ITSC has 12+ years in business and its founder, Mr. Mahesh Singh Solanki, has 25+ years of IT industry experience.",
     "source": "Website: About",
     "aliases": [
       "who are you",
@@ -11,12 +11,15 @@
       "when was itsc founded",
       "when was the company founded",
       "tell me about your company",
-      "how many cctv cameras have you installed"
+      "how many cctv cameras have you installed",
+      "how much experience do you have",
+      "who is your founder",
+      "how old is your company"
     ]
   },
   {
     "id": "services",
-    "answer": "ITSC offers CCTV and security solutions, laptop and desktop rentals, desktop/laptop/server maintenance and repair, networking, IT consultancy and IT infrastructure maintenance.",
+    "answer": "ITSC offers IP and HD CCTV solutions, active and passive networking, IT infrastructure solutions and maintenance, security including biometric access control, video door phones with locks and intrusion alarms, IP telephony and EPABX, server maintenance and repair, IT consultancy, and laptop and desktop rentals.",
     "source": "Website: Services",
     "aliases": [
       "what services do you offer",
@@ -174,7 +177,7 @@
   },
   {
     "id": "brands",
-    "answer": "The website names CP Plus, Hikvision and Cisco among its partner brands.",
+    "answer": "The website names CP Plus, Hikvision and Cisco among its partner brands; the partner carousel also displays D-Link, TP-Link, APC, Panasonic and Dahua.",
     "source": "Website: Homepage",
     "aliases": [
       "what brands do you work with",
@@ -195,6 +198,43 @@
       "tell me about your catalogue",
       "company catalogue",
       "catalogue"
+    ]
+  },
+  {
+    "id": "coverage",
+    "answer": "ITSC serves enquiries from Faridabad, Delhi, Noida and Gurugram. Confirm project-specific service availability with the ITSC team.",
+    "source": "Website: Homepage and service pages",
+    "aliases": [
+      "where do you operate",
+      "what areas do you serve",
+      "do you service noida",
+      "do you serve gurugram",
+      "service areas",
+      "do you serve delhi"
+    ]
+  },
+  {
+    "id": "telephony",
+    "answer": "ITSC offers IP telephony and EPABX solutions. Customers can discuss office voice communication requirements, extension planning, call routing and network compatibility with the team.",
+    "source": "Website: IP telephony and EPABX service page",
+    "aliases": [
+      "do you provide ip telephony",
+      "what is your epabx service",
+      "do you offer epabx solutions",
+      "ip telephony",
+      "epabx",
+      "office telephone systems"
+    ]
+  },
+  {
+    "id": "solar-enquiries",
+    "answer": "ITSC accepts solar panel installation enquiries separately from its IT and CCTV services. Current service availability, project scope and quotations must be confirmed with the team.",
+    "source": "Website: Solar enquiries",
+    "aliases": [
+      "do you install solar panels",
+      "solar panel installation",
+      "do you offer solar services",
+      "solar enquiries"
     ]
   }
 ]

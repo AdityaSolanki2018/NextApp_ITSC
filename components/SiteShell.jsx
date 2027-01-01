@@ -2,6 +2,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import ChatWidget from "./ChatWidget";
+import FloatingContact from "./FloatingContact";
 
 export default function SiteShell({ header, footer, children }) {
   const path = usePathname();
@@ -27,6 +28,7 @@ export default function SiteShell({ header, footer, children }) {
       {children}
       {footer}
       <ChatWidget />
+      <FloatingContact />
     </>
   );
 }

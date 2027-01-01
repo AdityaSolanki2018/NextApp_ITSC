@@ -5,6 +5,13 @@ import MissionAndValues from "./sections/MissionAndValues";
 import WhyChooseUs from "./sections/WhyChooseUs";
 import Leadership from "./sections/Leadership";
 import AboutStatistics from "./sections/AboutStatistics";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  path: "/about",
+  title: "About IT Solutions & Consultancy | ITSC Faridabad",
+  description: "Learn about IT Solutions & Consultancy, established in 2015, and our team, mission and experience delivering IT and security solutions in Delhi NCR.",
+});
 
 export default function AboutPage() {
   return (

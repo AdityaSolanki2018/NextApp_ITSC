@@ -1,18 +1,19 @@
 import React from "react";
 
-const Conatiner = ({ title, h1, h2, textAllign }) => {
+const Conatiner = ({ title, h1, h2, textAllign, headingLevel = "h2", onDark = false }) => {
+  const Heading = headingLevel;
   return (
-    <div className={`flex flex-col lg:gap-2 gap-1 capitalize ${textAllign} `}>
-      <div className="flex mb-2 items-center gap-2 justify-center motion-preset-slide-left">
-        <span className="w-20 h-1 bg-solarYellow rounded-sm " />{" "}
-        <h3 className="text-solarYellow font-semibold md:text-2xl ">{title}</h3>
+    <div className={`relative min-w-0 break-words flex flex-col lg:gap-2 gap-1 ${textAllign} `}>
+      <div className="flex mb-2 items-center gap-2 justify-center ">
+        <span aria-hidden="true" className="w-12 sm:w-20 shrink-0 h-1 bg-solarYellow rounded-sm" />
+        <p className={`${onDark ? "text-solarYellow" : "text-amber-700 dark:text-solarYellow"} font-semibold md:text-2xl`}>{title}</p>
       </div>
-      <h1 className="h1Text md:h1TextLg motion-preset-slide-right text-darkBlue/90 dark:text-gray-300">
+      <Heading className={`h1Text md:h1TextLg  ${onDark ? "text-white" : "text-darkBlue/90 dark:text-gray-300"}`}>
         {h1}
-      </h1>
-      <h2 className="h2Text md:h2TextLg text-opacity-80 motion-preset-shrink dark:text-gray-300 text-darkBlue/90 ">
+      </Heading>
+      <div className={`h2Text md:h2TextLg  ${onDark ? "text-white" : "text-darkBlue/90 dark:text-gray-300"}`}>
         {h2}
-      </h2>
+      </div>
     </div>
   );
 };
