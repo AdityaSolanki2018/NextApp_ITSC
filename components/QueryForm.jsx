@@ -1,5 +1,6 @@
 "use client";
 
+import useInquiry from "@/lib/useInquiry";
 import React, { useState } from "react";
 import Button from "./Button";
 import Container from "./Container";
@@ -19,23 +20,7 @@ const QueryForm = () => {
 
   const pathName = usePathname();
 
-  const handleClick = async () => {
-    try {
-      const response = await fetch("api/query/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: { ...query },
-      });
-      const data = await response.json();
-      if (data.success) {
-        alert(data.msg);
-      }
-    } catch (err) {
-      alert("some error occured, Try again later");
-    }
-  };
+  const { loading, handleSubmit } = useInquiry(query, setQuery);
 
   return (
     <div
@@ -46,6 +31,7 @@ const QueryForm = () => {
       }}
     >
       <form
+        onSubmit={handleSubmit}
         className={`*:my-2 pt-14 pb-36 md:max-w-[1000px] mx-auto text-white  `}
       >
         <Container
@@ -57,6 +43,7 @@ const QueryForm = () => {
           <div className="focus-within:border-white/80 backdrop-blur-md">
             <FaUser className="size-5 text-white/90" />
             <input
+              required
               type="text"
               id="fullname"
               name="fullName"
@@ -69,6 +56,7 @@ const QueryForm = () => {
           <div className="focus-within:border-white/50 backdrop-blur-md">
             <FaPhone className="size-5 text-white/90" />
             <input
+              required
               type="text"
               id="ph"
               name="ph"
@@ -83,6 +71,7 @@ const QueryForm = () => {
           <div className="p-2.5 focus-within:border-white/50 backdrop-blur-md ">
             <MdEmail className="size-6 text-white/90" />
             <input
+              required
               type="email"
               id="email"
               name="email"
@@ -96,18 +85,11 @@ const QueryForm = () => {
           <div className="focus-within:border-white/50 backdrop-blur-md md:w-[795px]">
             <select
               name="dropdown"
-              defaultValue=""
+              value={query.type}
+              onChange={(e) => setQuery({ ...query, type: e.target.value })}
               className="w-full capitalize bg-transparent *:text-text *:border-b *:border-text p-2.5 h-full focus:outline-none"
             >
-              <option
-                value={query.type}
-                onChange={(e) =>
-                  setQuery({ ...query, type: e.target.value.toUpper() })
-                }
-                disabled
-                hidden
-                className="text-white/20"
-              >
+              <option value="" disabled hidden className="text-white/20">
                 Type of inquiry
               </option>
               <option value="consultation" className="  *:hover:font-semibold">
@@ -116,8 +98,8 @@ const QueryForm = () => {
               <option value="design" className=" *:hover:font-semibold">
                 Design
               </option>
-              <option value="maintanence" className=" *:hover:font-semibold">
-                Maintanence
+              <option value="maintenance" className=" *:hover:font-semibold">
+                Maintenance
               </option>
               <option value="installation" className=" *:hover:font-semibold">
                 Installation
@@ -130,12 +112,13 @@ const QueryForm = () => {
         </div>
         <div className="border backdrop-blur-md rounded mx-10 md:mx-28 flex items-center p-2 gap-2 border-white/50 focus-within:border-white/80">
           <textarea
+            required
+            maxLength={5000}
             rows={5}
             id="query"
             name="query"
             value={query.userQuery}
             onChange={(e) => {
-              console.log(query);
               setQuery({ ...query, userQuery: e.target.value });
             }}
             placeholder="Tell us more about your needs or questions.."
@@ -143,18 +126,11 @@ const QueryForm = () => {
           />
         </div>
         <div className="float-right flex items-center gap-6 md:py-3 py-2  px-10 md:px-28">
-          <button>
+          <button type="button">
             <FiPhoneCall className="inline-flex size-5 md:size-6 mr-2" />
             <span className="text-lg">9312644140</span>
           </button>
-          <button
-            // className={`${
-            //   variant === "sec"
-            //     ? "text-solarYellow px-3 hover:font-bold active:motion-preset-pop"
-            //     : "bg-gradient-to-r from-green/90 px-5 text-white  to-softgreen shadow shadow-text/20 hover:bg-gradient-to-r hover:from-green hover:to-softgreen/90 hover:shadow-lg hover:shadow-text/30 active:motion-preset-pop "
-            // } capitalize  py-2 rounded `}
-            onClick={handleClick}
-          >
+          <button type="submit" disabled={loading}>
             <span className=" text-[16px] lg:text-[18px] ">Send Query</span>
             {/* {icon && icon} */}
           </button>

@@ -75,17 +75,17 @@ export const workFlowStep = [
 export const testimonials = [
   {
     id: 1,
-    userName: "Emma Roberts",
-    profession: "Homeover",
+    userName: "Suyash Deshpande",
+    profession: "Project Manager - Uniserved Tech Solutions Private Limited",
     feedback:
-      "Consulting with IT Solutions and Consulancy was the best decision we’ve made! Our business has scaled significantly. The team was professional and made the process seamless!",
+      "We partnered with IT Solutions & Consultancy for our complete office network overhaul, covering both active and passive infrastructure. From the initial site survey and structured cabling (Cat6 and Fiber backbone) to rack dressing, device mounting and labelling, their field execution was clean and well-organized.Their engineers were responsive, stuck to the committed timeline, and provided clear network documentation during handover. A reliable implementation partner for any business looking to build or upgrade its IT backbone.We have implemented more than 50 different location network projects with IT Solutions & Consultancy.",
   },
   {
     id: 2,
-    userName: "Emma Roberts",
-    profession: "Homeover",
+    userName: "Karan Arora",
+    profession: "CMD - Keyman Locking Devices",
     feedback:
-      "Consulting with IT Solutions and Consulancy was the best decision we’ve made! Our business has scaled significantly. The team was professional and made the process seamless!",
+      "I recently had the opportunity to take services from IT Solutions & Consultancy, and I must say, they truly stand out when it comes to professionalism and service quality. From the very first interaction, their team was polite, especially the owner Mr. Mahesh, well-informed, and quick to understand exactly what I needed for my space. They guided me with the right solutions without trying to upsell anything unnecessary. Their pricing is genuine and transparent. The installation process was smooth, timely, and handled with care. They ensured that everything is working perfectly. What impressed me the most is their dedication to customer satisfaction. even after installation, they remained available for any support. Overall, their work is clean, behaviour is courteous, and the service is excellent. If any ask me for CCTV installation, I would definitely recommend IT Solutions & Consultancy. Friendly behaviour, swift service and through knowledge of work.",
   },
 ];
 

@@ -1,5 +1,6 @@
 "use client";
 
+import useInquiry from "@/lib/useInquiry";
 import React, { useState } from "react";
 import Image from "next/image";
 import Container from "../Container";
@@ -8,7 +9,6 @@ import { MdEmail } from "react-icons/md";
 import Button from "../Button";
 
 const QuerySec = () => {
-  const [loading, setLoading] = useState(false);
   const [query, setQuery] = useState({
     name: "",
     number: "",
@@ -22,18 +22,10 @@ const QuerySec = () => {
     setQuery((prevQuery) => ({ ...prevQuery, [name]: value }));
   };
 
-  const handleClick = async () => {
-    console.log(query);
-    setLoading(true);
-
-    setTimeout(() => {
-      setLoading(false);
-      alert("Query submitted successfully!");
-    }, 2000);
-  };
+  const { loading, handleSubmit } = useInquiry(query, setQuery);
 
   return (
-    <div className="relative flex justify-end px-8 md:px-24 my-8">
+    <div id="query-form" className="relative flex justify-end px-8 md:px-24 my-8 scroll-mt-24">
       {/* <Image
         src="/icons/query-svg.svg"
         width={300}
@@ -49,7 +41,10 @@ const QuerySec = () => {
         className="absolute bottom-0 -left-20 md:left-0 -z-10 hidden md:block"
       /> */}
 
-      <form className="w-full max-w-2xl bg-gray-100 dark:bg-gray-800 p-6 rounded-lg shadow-md mx-auto">
+      <form
+        onSubmit={handleSubmit}
+        className="w-full max-w-2xl bg-gray-100 dark:bg-gray-800 p-6 rounded-lg shadow-md mx-auto"
+      >
         <Container
           title="Query Section"
           h1="Got Questions? We’re Here to Help You Go Digital!"
@@ -60,6 +55,7 @@ const QuerySec = () => {
           <div className="flex items-center border rounded-md p-2 focus-within:border-teal-500">
             <FaUser className="text-gray-500 size-5 mr-2" />
             <input
+              required
               type="text"
               name="name"
               value={query.name}
@@ -72,7 +68,11 @@ const QuerySec = () => {
           <div className="flex items-center border rounded-md p-2 focus-within:border-teal-500">
             <FaPhone className="text-gray-500 size-5 mr-2" />
             <input
-              type="number"
+              required
+              type="tel"
+              autoComplete="tel"
+              pattern="(?:\+?91[ \-]?)?[0-9](?:[ \-]?[0-9]){9}"
+              title="Enter 10 digits, optionally prefixed with +91. Spaces and hyphens are allowed."
               name="number"
               value={query.number}
               onChange={handleChange}
@@ -84,7 +84,11 @@ const QuerySec = () => {
           <div className="flex items-center border rounded-md p-2 focus-within:border-teal-500 col-span-1 md:col-span-2">
             <MdEmail className="text-gray-500 size-5 mr-2" />
             <input
+              required
               type="email"
+              autoComplete="email"
+              pattern="[^@\s.]+(?:\.[^@\s.]+)*@[^@\s]+\.[A-Za-z]{2,}"
+              title="Enter an email address like name@example.com."
               name="email"
               value={query.email}
               onChange={handleChange}
@@ -94,27 +98,38 @@ const QuerySec = () => {
           </div>
 
           <div className="col-span-1 md:col-span-2">
-          <select
-              name="dropdown"
-              defaultValue=""
-              className="w-full capitalize bg-transparent p-2.5 h-full focus:outline-none"
-            >
-              <option 
+            <select
+              name="type"
               value={query.type}
-              onChange={(e)=>(setQuery({...query, type:e.target.value.toUpper()}))}
-               disabled hidden>
-                <span className="dark:text-gray-300">Type of inquiry</span>
+              onChange={handleChange}
+              aria-label="Type of inquiry"
+              className="w-full capitalize bg-transparent p-2.5 h-full text-gray-500 dark:text-gray-300 border rounded-md focus:border-teal-500 focus:outline-none"
+            >
+              <option value="" disabled hidden>
+                Type of inquiry
               </option>
-              <option value="consultation" className="bg-white dark:bg-gray-800 dark:text-gray-300">
+              <option
+                value="consultation"
+                className="bg-white dark:bg-gray-800 dark:text-gray-300"
+              >
                 Consultation
               </option>
-              <option value="design" className="bg-white dark:bg-gray-800 dark:text-gray-300">
+              <option
+                value="design"
+                className="bg-white dark:bg-gray-800 dark:text-gray-300"
+              >
                 Design
               </option>
-              <option value="maintanence" className="bg-white dark:bg-gray-800 dark:text-gray-300">
-                Maintanence
+              <option
+                value="maintenance"
+                className="bg-white dark:bg-gray-800 dark:text-gray-300"
+              >
+                Maintenance
               </option>
-              <option value="installation" className="bg-white dark:bg-gray-800 dark:text-gray-300">
+              <option
+                value="installation"
+                className="bg-white dark:bg-gray-800 dark:text-gray-300"
+              >
                 Installation
               </option>
             </select>
@@ -124,25 +139,18 @@ const QuerySec = () => {
         {/* Text Area */}
         <div className="border rounded-md p-2 focus-within:border-teal-500">
           <textarea
+            required
+            maxLength={5000}
             name="userQuery"
             rows={4}
             value={query.userQuery}
-            onChange={(e) => {
-              console.log(query);
-              setQuery({ ...query, userQuery: e.target.value });
-            }}
+            onChange={handleChange}
             placeholder="Tell us more about your needs or questions.."
             className="w-full outline-none bg-transparent resize-none"
           />
         </div>
         <div className="float-right md:py-3 py-2  px-10 md:px-28">
-          <Button
-            text={"Send Query"}
-            handleClick={(e) => {
-              e.preventDefault();
-              handleClick(query);
-            }}
-          />
+          <Button text={loading ? "Sending..." : "Send Query"} />
         </div>
       </form>
     </div>

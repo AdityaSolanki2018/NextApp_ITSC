@@ -1,0 +1,200 @@
+[
+  {
+    "id": "company",
+    "answer": "IT Solutions & Consultancy was founded in 2015. The company provides IT infrastructure, security, networking and server support. Its About page reports installations of over 2,000 CCTV cameras.",
+    "source": "Website: About",
+    "aliases": [
+      "who are you",
+      "about itsc",
+      "about the company",
+      "what is itsc",
+      "when was itsc founded",
+      "when was the company founded",
+      "tell me about your company",
+      "how many cctv cameras have you installed"
+    ]
+  },
+  {
+    "id": "services",
+    "answer": "ITSC offers CCTV and security solutions, laptop and desktop rentals, desktop/laptop/server maintenance and repair, networking, IT consultancy and IT infrastructure maintenance.",
+    "source": "Website: Services",
+    "aliases": [
+      "what services do you offer",
+      "what are your services",
+      "what do you do",
+      "list your services",
+      "what it services do you provide",
+      "what services are available"
+    ]
+  },
+  {
+    "id": "contact",
+    "answer": "For enquiries, call 9818646026. For customer support, call 7827124622. The website lists mahesh.solanki@gmail.com and info@itsolutionconsultancy.com as contact emails.",
+    "source": "Website: Contact",
+    "aliases": [
+      "contact details",
+      "how can i contact you",
+      "how do i contact you",
+      "what is your phone number",
+      "what is your email",
+      "customer support number",
+      "enquiry number",
+      "email address",
+      "phone number",
+      "contact number"
+    ]
+  },
+  {
+    "id": "address",
+    "answer": "The registered office is B-210, Ground Floor, Veer Complex, Green Field Colony, Faridabad, Haryana 121010, India.",
+    "source": "Website: Contact and footer",
+    "aliases": [
+      "where are you located",
+      "where is your office",
+      "what is your address",
+      "office address",
+      "location",
+      "where is itsc located"
+    ]
+  },
+  {
+    "id": "hours",
+    "answer": "The website lists opening hours as Monday to Saturday, 9 AM to 6 PM.",
+    "source": "Website: Contact",
+    "aliases": [
+      "what are your opening hours",
+      "what are your business hours",
+      "when are you open",
+      "office timings",
+      "opening hours",
+      "working hours",
+      "what are your timings"
+    ]
+  },
+  {
+    "id": "cctv",
+    "answer": "ITSC provides IP and HD CCTV camera sales, installation, upgrades and annual maintenance contracts (AMC). Its experts assess the property to design a CCTV security solution.",
+    "source": "Company catalogue, page 1; Website: Services",
+    "aliases": [
+      "do you install cctv cameras",
+      "do you provide cctv installation",
+      "what cctv services do you offer",
+      "cctv services",
+      "cctv installation",
+      "do you offer cctv amc",
+      "do you sell cctv cameras",
+      "what types of cctv cameras do you offer"
+    ]
+  },
+  {
+    "id": "security",
+    "answer": "The company offers biometric and access control solutions, video door phones with electric locks, and anti-theft intrusion detection alarms.",
+    "source": "Company catalogue, page 1",
+    "aliases": [
+      "what security solutions do you offer",
+      "do you offer biometric access control",
+      "do you sell video door phones",
+      "do you provide intrusion detection alarms",
+      "security solutions",
+      "biometric access control",
+      "video door phones",
+      "anti theft systems"
+    ]
+  },
+  {
+    "id": "network",
+    "answer": "ITSC provides network planning, design and architecture, structured network cabling, installation, performance tuning, and switch and router installation.",
+    "source": "Company catalogue, page 2",
+    "aliases": [
+      "what networking services do you offer",
+      "do you provide network installation",
+      "networking services",
+      "structured cabling",
+      "do you install routers",
+      "do you provide structured network cabling"
+    ]
+  },
+  {
+    "id": "firewall",
+    "answer": "The catalogue lists proxy firewalls, stateful inspection firewalls, unified threat management (UTM) firewalls, next-generation firewalls (NGFW) and threat-focused NGFW support.",
+    "source": "Company catalogue, page 2",
+    "aliases": [
+      "what firewall services do you offer",
+      "what types of firewalls do you support",
+      "do you provide firewall support",
+      "firewall services",
+      "firewall support",
+      "do you offer next generation firewalls",
+      "do you provide firewall solutions"
+    ]
+  },
+  {
+    "id": "server",
+    "answer": "ITSC provides server installation, upgrades, maintenance and repair, as well as desktop, laptop and hardware support.",
+    "source": "Company catalogue, page 2; Website: Services",
+    "aliases": [
+      "do you repair servers",
+      "do you install servers",
+      "server maintenance",
+      "server support",
+      "do you provide server maintenance",
+      "what server services do you provide",
+      "do you repair laptops",
+      "do you repair desktops",
+      "desktop repair",
+      "laptop repair"
+    ]
+  },
+  {
+    "id": "rentals",
+    "answer": "ITSC offers flexible laptop and desktop rental services tailored to business needs.",
+    "source": "Website: Services",
+    "aliases": [
+      "do you rent laptops",
+      "do you offer laptop rentals",
+      "do you rent desktops",
+      "do you provide laptop rentals",
+      "laptop rentals",
+      "desktop rentals",
+      "can i rent a laptop",
+      "do you provide rental services"
+    ]
+  },
+  {
+    "id": "consulting",
+    "answer": "ITSC provides IT consultancy to help businesses optimize technology infrastructure, improve efficiency and support scalability. Its team also provides infrastructure maintenance.",
+    "source": "Website: Services",
+    "aliases": [
+      "do you offer it consultancy",
+      "what is your it consultancy service",
+      "it consultancy",
+      "it infrastructure maintenance",
+      "do you maintain it infrastructure"
+    ]
+  },
+  {
+    "id": "brands",
+    "answer": "The website names CP Plus, Hikvision and Cisco among its partner brands.",
+    "source": "Website: Homepage",
+    "aliases": [
+      "what brands do you work with",
+      "what brands do you support",
+      "who are your partners",
+      "partner brands",
+      "do you work with hikvision",
+      "do you work with cisco",
+      "do you work with cp plus"
+    ]
+  },
+  {
+    "id": "catalogue",
+    "answer": "The ITSC company catalogue covers security solutions, CCTV, access control, hardware support, firewalls, servers and networking.",
+    "source": "Company catalogue, pages 1–2",
+    "aliases": [
+      "what is in your catalogue",
+      "tell me about your catalogue",
+      "company catalogue",
+      "catalogue"
+    ]
+  }
+]

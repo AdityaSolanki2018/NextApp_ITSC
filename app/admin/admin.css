@@ -1,0 +1,85 @@
+.desk {
+  min-height: 100vh;
+  background: #f1f5f8;
+  color: #142d42;
+  font: 15px/1.55 system-ui;
+}
+.desk.login {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(ellipse at top left, #155d63, #10283d 70%);
+}
+.desk header {
+  background: #10283d;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 6%;
+}
+.desk strong {
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+.desk h1 {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin: 16px 0 24px;
+}
+.desk small,
+.desk time {
+  color: #506779;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.desk .panel {
+  background: white;
+  border: 1px solid #dde5eb;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px #15365708;
+}
+.desk input {
+  width: 100%;
+  border: 1px solid #cbd7dd;
+  padding: 12px;
+  border-radius: 9px;
+  color: #142d42;
+  background: white;
+}
+.desk button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+.desk button svg {
+  width: 18px;
+  height: 18px;
+}
+.desk button:hover,
+.desk button[aria-current="true"] {
+  background: #dcf4ee;
+  color: #075953;
+}
+.desk button[aria-pressed="true"],
+.desk .primary {
+  background: #08786e;
+  color: white;
+}
+.desk button:disabled {
+  opacity: 0.6;
+}
+.desk .letter {
+  border-radius: 0;
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-weight: 400;
+  border-top: 1px solid #edf1f4;
+  padding: 16px;
+}
